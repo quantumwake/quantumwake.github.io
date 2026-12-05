@@ -4,26 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>quantumwake</title>
+<meta name="description" content="Open-source React libraries from quantumwake: graph canvases, diagram tooling, terminal-style UI components and dashboards.">
 <style>
-  :root { --amber:#ffb000; --amber-dim:#cc7000; --bg:#0a0500; }
-  html,body { margin:0; height:100%; background:var(--bg); color:var(--amber);
-    font-family:"SFMono-Regular",Menlo,Consolas,monospace; }
-  .wrap { min-height:100%; display:flex; align-items:center; justify-content:center; padding:2rem; }
-  pre { color:var(--amber); text-shadow:0 0 6px rgba(255,176,0,.35); margin:0; line-height:1.1; }
-  .tag { color:var(--amber-dim); margin-top:1.2rem; font-size:.9rem; }
-  a { color:var(--amber); }
+  :root {
+    --amber: #ffb000; --amber-dim: #cc7000; --amber-faint: rgba(255,176,0,.14);
+    --bg: #0a0500; --panel: #120a02; --text: #f3e3c3; --muted: #a8916a;
+    --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--mono); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 16px 64px; }
+  header pre { color: var(--amber); text-shadow: 0 0 6px rgba(255,176,0,.35); margin: 0; line-height: 1.1; font-size: 14px; overflow-x: auto; }
+  .tag { color: var(--amber-dim); margin: 14px 0 0; font-size: 14px; }
+  nav { margin-top: 18px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+  h2 { color: var(--amber); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 48px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--amber-faint); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .15s; }
+  .card:hover { border-color: var(--amber-dim); }
+  .shot { display: block; aspect-ratio: 16 / 10; background: #000; border-bottom: 1px solid var(--amber-faint); overflow: hidden; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .name { color: var(--amber); font-size: 17px; font-weight: 600; margin: 0; }
+  .desc { color: var(--text); font-size: 13px; line-height: 1.55; margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11px; color: var(--muted); border: 1px solid var(--amber-faint); border-radius: 999px; padding: 2px 8px; }
+  code.install { display: block; font-size: 12px; color: var(--muted); background: #000; border: 1px solid var(--amber-faint); border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; margin-top: auto; padding-top: 4px; }
+  .links .primary { font-weight: 600; }
+  .links .off { color: var(--muted); }
+  footer { margin-top: 56px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } header pre { font-size: 11px; } }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div>
+<div class="wrap">
+  <header>
 <pre>
   ┌──────────────────────────────────────────────┐
-  │   q u a n t u m w a k e                        │
+  │   q u a n t u m w a k e                      │
   └──────────────────────────────────────────────┘
 </pre>
-      <div class="tag">// local-first intelligence · est. 2026 · coming soon</div>
-    </div>
+    <p class="tag">// local-first intelligence · open-source React libraries</p>
+    <nav>
+      <a href="#graphs">graphs</a>
+      <a href="#interfaces">interfaces</a>
+      <a href="https://github.com/quantumwake">github ↗</a>
+      <a href="https://www.npmjs.com/org/quantumwake">npm ↗</a>
+    </nav>
+  </header>
+
+  <h2 id="graphs">Graphs &amp; diagrams</h2>
+  <div class="grid">
+    <article class="card">
+      <a class="shot" href="https://quantumwake.github.io/kgraph/"><img loading="lazy" src="https://raw.githubusercontent.com/quantumwake/kgraph/main/docs/screenshots/diagram-studio.png" alt="kgraph Diagram Studio: a Mermaid flowchart edited on the canvas"></a>
+      <div class="body">
+        <h3 class="name">kgraph</h3>
+        <p class="desc">A zero-dependency graph canvas for React. Node editors, pipelines and flowcharts with a ReactFlow-style API, auto-layout, nested groups and two-way Mermaid editing.</p>
+        <div class="chips"><span class="chip">canvas</span><span class="chip">auto-layout</span><span class="chip">mermaid</span><span class="chip">0 deps</span></div>
+        <code class="install">npm i @quantumwake/kgraph</code>
+        <div class="links"><a class="primary" href="https://quantumwake.github.io/kgraph/">live examples →</a><a href="https://github.com/quantumwake/kgraph">github</a><a href="https://www.npmjs.com/package/@quantumwake/kgraph">npm</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://quantumwake.github.io/kgraph-extended/"><img loading="lazy" src="https://raw.githubusercontent.com/quantumwake/kgraph-extended/main/docs/screenshots/terraform-trace.png" alt="kgraph-extended: a Terraform module graph with dependency tracing"></a>
+      <div class="body">
+        <h3 class="name">kgraph-extended</h3>
+        <p class="desc">kgraph beyond workflows. Terraform and Graphviz DOT import, folding groups, seven animated layouts, dependency tracing and animated edges.</p>
+        <div class="chips"><span class="chip">terraform</span><span class="chip">graphviz</span><span class="chip">force layout</span><span class="chip">animation</span></div>
+        <code class="install">npm i @quantumwake/kgraph @quantumwake/kgraph-extended</code>
+        <div class="links"><a class="primary" href="https://quantumwake.github.io/kgraph-extended/">live examples →</a><a href="https://github.com/quantumwake/kgraph-extended">github</a><a href="https://www.npmjs.com/package/@quantumwake/kgraph-extended">npm</a></div>
+      </div>
+    </article>
   </div>
+
+  <h2 id="interfaces">Interfaces</h2>
+  <div class="grid">
+    <article class="card">
+      <a class="shot" href="https://quantumwake.github.io/terminal-ux-components/"><img loading="lazy" src="https://raw.githubusercontent.com/quantumwake/terminal-ux-components/main/docs/screenshots/hero.png" alt="terminal-ux-components: a console with menus, a data table and a settings form"></a>
+      <div class="body">
+        <h3 class="name">terminal-ux-components</h3>
+        <p class="desc">Terminal-style React components and a themeable console shell. Tables, forms, menus, dialogs, split panes, floating windows and ten themes.</p>
+        <div class="chips"><span class="chip">app shell</span><span class="chip">tables</span><span class="chip">forms</span><span class="chip">10 themes</span></div>
+        <code class="install">npm i @quantumwake/terminal-ux-components</code>
+        <div class="links"><a class="primary" href="https://quantumwake.github.io/terminal-ux-components/">live examples →</a><a href="https://github.com/quantumwake/terminal-ux-components">github</a><a href="https://www.npmjs.com/package/@quantumwake/terminal-ux-components">npm</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://github.com/quantumwake/terminal-ux-dashboard-components"><img loading="lazy" src="https://raw.githubusercontent.com/quantumwake/terminal-ux-dashboard-components/main/docs/screenshots/dashboard.png" alt="terminal-ux-dashboard-components: a dashboard of metrics, charts and a heatmap"></a>
+      <div class="body">
+        <h3 class="name">terminal-ux-dashboard-components</h3>
+        <p class="desc">Dashboards, a chart builder, a SQL console and a data explorer. The host supplies the query function, so the same components serve full editors and read-only viewers.</p>
+        <div class="chips"><span class="chip">charts</span><span class="chip">sql</span><span class="chip">pivot</span><span class="chip">duckdb-ready</span></div>
+        <code class="install">npm i @quantumwake/terminal-ux-dashboard-components</code>
+        <div class="links"><a class="primary" href="https://github.com/quantumwake/terminal-ux-dashboard-components#readme">screenshots &amp; docs →</a><a href="https://github.com/quantumwake/terminal-ux-dashboard-components">github</a><a href="https://www.npmjs.com/package/@quantumwake/terminal-ux-dashboard-components">npm</a></div>
+      </div>
+    </article>
+  </div>
+
+  <footer>© quantumwake · MIT-licensed open source</footer>
+</div>
 </body>
 </html>
